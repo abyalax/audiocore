@@ -1,0 +1,102 @@
+[settings]
+tts_engine = "voxcpm"
+voxcpm_reference_wav = "assets/ref.wav"
+voxcpm_style = "(cheerful but relaxed, warm voice, medium-low pitch, natural pace)"
+voxcpm_cfg_value = 2.0
+voxcpm_inference_timesteps = 10
+output_dir = "output"
+
+[[segment]]
+start = "00:00"
+text = "Halo semuanya! Yuk, keliling kampus Universitas Islam Kadiri, kampus ini berdiri sejak seribu sembilan ratus delapan puluh tiga. Kita mulai dari Jalan Sersan Suharmaji Nomor tiga delapan, Kota Kediri."
+caption = "Halo semuanya! Yuk, keliling kampus Universitas Islam Kadiri, kampus ini berdiri sejak 1983. Kita mulai dari Jalan Sersan Suharmaji."
+
+[[segment]]
+start = "00:10"
+text = "Itu dia! Gedung abu-abu bergaris hijau toska, dengan papan besar bertuliskan UNISKA di depannya."
+caption = "Itu dia! Gedung abu-abu bergaris hijau toska, dengan papan besar bertuliskan UNISKA di depannya."
+
+[[segment]]
+start = "00:17"
+text = "Sekarang kita belok ke jalan masuk utama, disambut gerbang besar UNISKA yang jadi ikon kampus."
+caption = "Sekarang kita belok ke jalan masuk utama, disambut gerbang besar UNISKA yang jadi ikon kampus."
+
+[[segment]]
+start = "00:24"
+text = "Di sebelah kiri, ada papan peringatan kawasan tertib berpakaian. Jadi inget ya, jangan pakai kaos kalau mau masuk."
+caption = "Di sebelah kiri, ada papan peringatan kawasan tertib berpakaian. Jadi inget ya, jangan pakai kaos kalau mau masuk."
+
+[[segment]]
+start = "00:32"
+text = "Di sebelah kanan, ini gedung baru UNISKA. Bagian luarnya masih dicor halus dan belum dicat, tapi bagian dalamnya sudah bisa dipakai, lho. Kemarin baru dipakai untuk acara wisuda. Walau belum rampung, sudah aktif."
+caption = "Di sebelah kanan, ini gedung baru UNISKA. Bagian luarnya masih dicor halus dan belum dicat, tapi bagian dalamnya sudah bisa dipakai, lho. Kemarin baru dipakai untuk acara wisuda. Walau belum rampung, sudah aktif."
+
+[[segment]]
+start = "00:47"
+text = "Kalau di sebelah kiri, ini bagian belakang ruang kelas Fakultas Hukum. Pintunya langsung menghadap ke lapangan basket di depannya."
+caption = "Kalau di sebelah kiri, ini bagian belakang ruang kelas Fakultas Hukum. Pintunya langsung menghadap ke lapangan basket di depannya."
+
+[[segment]]
+start = "00:56"
+text = "Di depan itu Gedung G, markasnya jurusan Teknik Komputer di Fakultas Teknik. Lantai satu dipakai untuk pendaftaran mahasiswa baru, lantai dua dan tiga isinya ruang kelas dan lab komputer."
+caption = "Di depan itu Gedung G, markasnya jurusan Teknik Komputer di Fakultas Teknik. Lantai satu dipakai untuk pendaftaran mahasiswa baru, lantai dua dan tiga isinya ruang kelas dan lab komputer."
+
+[[segment]]
+start = "01:09"
+text = "Sampai di pertigaan ini, yuk kita belok kanan, lalu ikuti jalannya pelan-pelan."
+caption = "Sampai di pertigaan ini, yuk kita belok kanan, lalu ikuti jalannya pelan-pelan."
+
+[[segment]]
+start = "01:15"
+text = "Gedung krem kecokelatan di sebelah kiri ini adalah kantor pusat UNISKA. Kita lewat dulu ya, soalnya tujuan kita sekarang ke parkiran mahasiswa, yang ada di bagian belakang kampus."
+caption = "Gedung krem kecokelatan di sebelah kiri ini adalah kantor pusat UNISKA. Kita lewat dulu ya, soalnya tujuan kita sekarang ke parkiran mahasiswa, yang ada di bagian belakang kampus."
+
+[[segment]]
+start = "01:29"
+text = "Nah, parkiran mahasiswanya sudah mulai kelihatan nih. Letaknya persis di belakang gedung baru yang tadi kita lewati, jadi nggak terlalu jauh dari gerbang utama. Lumayan praktis buat mahasiswa yang bawa motor."
+caption = "Nah, parkiran mahasiswanya sudah mulai kelihatan nih. Letaknya persis di belakang gedung baru yang tadi kita lewati, jadi nggak terlalu jauh dari gerbang utama. Lumayan praktis buat mahasiswa yang bawa motor."
+
+[[segment]]
+start = "01:43"
+text = "Wah, parkirannya luas banget, tapi ya gitu, lumayan panas kalau siang. Maklum masih baru, jadi pohon peneduhnya juga masih kecil-kecil, belum bisa buat berteduh."
+caption = "Wah, parkirannya luas banget, tapi ya gitu, lumayan panas kalau siang. Maklum masih baru, jadi pohon peneduhnya juga masih kecil-kecil, belum bisa buat berteduh."
+
+[[segment]]
+start = "01:55"
+text = "Oke, sekarang kita putar balik dulu. Semoga pohonnya cepat besar ya, biar motor kita nggak kepanasan kalau ditinggal kuliah seharian. Pasti adem banget nanti kalau sudah rindang, tinggal nunggu beberapa tahun lagi."
+caption = "Oke, sekarang kita putar balik dulu. Semoga pohonnya cepat besar ya, biar motor kita nggak kepanasan kalau ditinggal kuliah seharian. Pasti adem banget nanti kalau sudah rindang, tinggal nunggu beberapa tahun lagi."
+
+[[segment]]
+start = "02:11"
+text = "Sambil jalan balik, yuk kita ingat-ingat lagi apa saja yang sudah kita lewati tadi: ada gerbang utama, gedung baru, ruang kelas Fakultas Hukum, Gedung G, sampai kantor pusat. Lumayan banyak, kan?"
+caption = "Sambil jalan balik, yuk kita ingat-ingat lagi apa saja yang sudah kita lewati tadi: ada gerbang utama, gedung baru, ruang kelas Fakultas Hukum, Gedung G, sampai kantor pusat. Lumayan banyak, kan?"
+
+[[segment]]
+start = "02:27"
+text = "Nah, kita sampai lagi di pertigaan tadi. Sekarang kita lanjut ya."
+caption = "Nah, kita sampai lagi di pertigaan tadi. Sekarang kita lanjut ya."
+
+[[segment]]
+start = "02:33"
+text = "Di sebelah kanan, yang putih bermotif pink itu Gedung F. Warnanya cukup mencolok."
+caption = "Di sebelah kanan, yang putih bermotif pink itu Gedung F. Warnanya cukup mencolok."
+
+[[segment]]
+start = "02:39"
+text = "Itu musala, lengkap dengan bedugnya. Oh iya, Gedung F ini dipakai Teknik Elektro dan Teknik Industri. Lantai satu untuk staf dan dosen, lantai dua dan tiga untuk kelas dan lab."
+caption = "Itu musala, lengkap dengan bedugnya. Oh iya, Gedung F ini dipakai Teknik Elektro dan Teknik Industri. Lantai satu untuk staf dan dosen, lantai dua dan tiga untuk kelas dan lab."
+
+[[segment]]
+start = "02:53"
+text = "Di perempatan ini, lurus menuju parkiran belakang, kanan menuju Fakultas Pertanian. Kita belok kiri saja ya."
+caption = "Di perempatan ini, lurus menuju parkiran belakang, kanan menuju Fakultas Pertanian. Kita belok kiri saja ya."
+
+[[segment]]
+start = "03:01"
+text = "Kita jalan pelan-pelan ya. Di sebelah kiri ada lapangan basket. Di kanan ada ruang kelas, dan di lantai duanya itu ada Gedung Aswaja."
+caption = "Kita jalan pelan-pelan ya. Di sebelah kiri ada lapangan basket. Di kanan ada ruang kelas, dan di lantai duanya itu ada Gedung Aswaja."
+
+[[segment]]
+start = "03:12"
+text = "Masih ada FKIP, perpustakaan, Fakultas Ekonomi, dan UNISKA Store. Itu tadi keliling UNISKA. Sampai jumpa!"
+caption = "Masih ada FKIP, perpustakaan, Fakultas Ekonomi, dan UNISKA Store. Itu tadi keliling UNISKA. Sampai jumpa!"

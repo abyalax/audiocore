@@ -1,0 +1,91 @@
+# Narasi video kampus UNISKA Kediri (durasi 3:19)
+# start   = detik/menit di video saat kalimat mulai diucapkan
+# text    = yang dibaca TTS
+# caption = (opsional) teks untuk subtitle, jika ejaannya beda dengan yang dibaca
+# rate / pitch / volume / voice = (opsional) override per segmen
+
+[settings]
+voice = "id-ID-ArdiNeural"
+rate = "+10%"
+pitch = "+3Hz"
+volume = "+0%"
+total_duration = "03:19"
+max_rate = 35      # batas percepatan otomatis (persen)
+min_gap = 0.3      # jeda minimal antar segmen (detik)
+
+[[segment]]
+start = "00:00"
+text = "Halo teman-teman! Yuk, ikut aku keliling Universitas Islam Kadiri. Kita berangkat dari Jalan Sersan Suharmaji, Kota Kediri."
+
+[[segment]]
+start = "00:10"
+text = "Itu dia! Gedung abu-abu bergaris hijau toska, dengan papan UNISKA di atasnya."
+
+[[segment]]
+start = "00:17"
+text = "Kita belok ke jalan masuk utama, disambut gerbang bertuliskan UNISKA."
+
+[[segment]]
+start = "00:24"
+text = "Di kiri ada peringatan: awas, area tertib berpakaian! Jadi, jangan pakai kaos, ya."
+
+[[segment]]
+start = "00:32"
+text = "Di sebelah kanan, ada gedung baru UNISKA. Bagian luarnya masih dicor halus dan belum dicat, tapi bagian dalamnya sudah bisa dipakai. Kemarin bahkan dipakai untuk wisuda!"
+
+[[segment]]
+start = "00:47"
+text = "Kalau di kiri, ini bagian belakang ruang kelas Fakultas Hukum. Pintunya menghadap lapangan basket."
+
+[[segment]]
+start = "00:56"
+text = "Di depan itu Gedung G Fakultas Teknik, markasnya Teknik Komputer. Lantai satu untuk pendaftaran mahasiswa. Lantai dua dan tiga, ruang kelas dan lab komputer."
+
+[[segment]]
+start = "01:09"
+text = "Sampai di pertigaan, kita belok kanan."
+
+[[segment]]
+start = "01:15"
+text = "Gedung krem kecokelatan di sebelah kiri ini adalah kantor pusat. Kita lewat dulu ya, karena tujuan kita sekarang ke parkiran mahasiswa."
+
+[[segment]]
+start = "01:29"
+text = "Nah, parkiran mahasiswa sudah mulai kelihatan. Letaknya di belakang gedung baru yang tadi kita lewati."
+
+[[segment]]
+start = "01:43"
+text = "Parkirannya luas banget, tapi lumayan panas. Maklum masih baru, jadi pohon peneduhnya juga masih kecil."
+
+[[segment]]
+start = "01:55"
+text = "Oke, sekarang kita putar balik. Semoga pohonnya cepat besar, biar motor kita nggak kepanasan waktu ditinggal kuliah."
+
+[[segment]]
+start = "02:11"
+text = "Sambil jalan balik, kita ingat-ingat lagi, ya. Tadi sudah ada gerbang utama, gedung baru, kelas Fakultas Hukum, Gedung G, dan kantor pusat."
+
+[[segment]]
+start = "02:27"
+text = "Nah, kita sampai di pertigaan tadi."
+
+[[segment]]
+start = "02:33"
+text = "Di kanan, yang putih bermotif pink, itu Gedung F."
+
+[[segment]]
+start = "02:39"
+text = "Itu musala, ada bedugnya! Oh ya, Gedung F dipakai Teknik Elektro dan Industri. Lantai satu untuk staf dan dosen, lantai dua dan tiga untuk kelas dan lab."
+
+[[segment]]
+start = "02:53"
+text = "Di perempatan ini, lurus ke parkiran belakang, kanan ke Fakultas Pertanian. Kita belok kiri!"
+
+[[segment]]
+start = "03:01"
+text = "Di kiri ada lapangan basket. Di kanan ada ruang kelas, dan di lantai duanya ada Gedung Aswaja."
+
+[[segment]]
+start = "03:12"
+text = "Ada efkip, perpustakaan, Fakultas Ekonomi, dan UNISKA Store. Sampai jumpa!"
+caption = "Ada FKIP, perpustakaan, Fakultas Ekonomi, dan UNISKA Store. Sampai jumpa!"
