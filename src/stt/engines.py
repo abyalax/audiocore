@@ -27,26 +27,31 @@ class Transcript:
     segments: list[Segment]
 
 
-_models: dict[str, "WhisperModel"] = {}
+_models: dict[tuple[str, str, str], "WhisperModel"] = {}
 
 
-def _get_model(name: str) -> "WhisperModel":
+def _get_model(name: str, device: str, compute_type: str) -> "WhisperModel":
     """Load a faster-whisper model once per process (downloads on first use)."""
-    if name not in _models:
+    key = (name, device, compute_type)
+    if key not in _models:
         from faster_whisper import WhisperModel
 
         print(
-            f"Loading model '{name}' (first run downloads it from Hugging Face, this can take a while)...",
+            f"Loading model '{name}' on {device} ({compute_type}) (first run downloads it from Hugging Face, this can take a while)...",
             flush=True,
         )
-        _models[name] = WhisperModel(name, device=config.DEVICE, compute_type=config.COMPUTE_TYPE)
+        _models[key] = WhisperModel(name, device=device, compute_type=compute_type)
         print("Model ready.", flush=True)
-    return _models[name]
+    return _models[key]
 
 
-def transcribe(path: str, model_name: str | None = None) -> Transcript:
+def transcribe(
+    path: str, model_name: str | None = None, device: str | None = None, compute_type: str | None = None
+) -> Transcript:
     """Transcribe a Japanese audio file with the given Whisper model."""
-    model = _get_model(model_name or config.MODEL)
+    device = device or config.DEVICE
+    compute_type = compute_type or config.compute_type_for(device)
+    model = _get_model(model_name or config.MODEL, device, compute_type)
     segments, info = model.transcribe(
         path,
         language=config.LANGUAGE,

@@ -10,8 +10,17 @@ OUTPUT_DIR = "output/stt"
 MODEL_CHOICES = ["tiny", "base", "small", "medium", "large-v3", "large-v3-turbo"]
 MODEL = os.getenv("STT_MODEL", "large-v3")
 
-DEVICE = "cuda"
-COMPUTE_TYPE = "float16"  # use "int8_float16" if VRAM is tight
+DEVICE = os.getenv("STT_DEVICE", "cuda").lower()
+COMPUTE_TYPE = os.getenv("STT_COMPUTE_TYPE")
+
+
+def compute_type_for(device: str) -> str:
+    """Return the configured or recommended compute type for a device."""
+    if COMPUTE_TYPE:
+        return COMPUTE_TYPE
+    return "int8" if device == "cpu" else "float16"
+
+
 BEAM_SIZE = 5
 VAD_FILTER = True  # Silero VAD: skips silence and reduces hallucinations
 WORD_TIMESTAMPS = True

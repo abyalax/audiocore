@@ -13,9 +13,9 @@ AUDIO_EXT = {".mp3", ".wav", ".m4a", ".flac", ".ogg", ".webm", ".mp4"}
 FORMAT_CHOICES = ("kanji", "kana", "romaji")
 
 
-def process(path: Path, model: str, formats: list[str], out_dir: Path) -> None:
+def process(path: Path, model: str, formats: list[str], out_dir: Path, device: str, compute_type: str) -> None:
     """Transcribe one file and write one text file per format plus a JSON file."""
-    transcript = transcribe(str(path), model)
+    transcript = transcribe(str(path), model, device=device, compute_type=compute_type)
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = path.stem
 
@@ -36,7 +36,14 @@ def process(path: Path, model: str, formats: list[str], out_dir: Path) -> None:
         body = "\n".join(row[fmt] for row in rows)
         (out_dir / f"{stem}.{fmt}.txt").write_text(body, encoding="utf-8")
 
-    payload = {"file": path.name, "model": model, "language": transcript.language, "segments": rows}
+    payload = {
+        "file": path.name,
+        "model": model,
+        "device": device,
+        "compute_type": compute_type,
+        "language": transcript.language,
+        "segments": rows,
+    }
     (out_dir / f"{stem}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -51,9 +58,17 @@ def main(argv: list[str] | None = None) -> int:
         default=config.MODEL,
         help=f"Whisper model (default: {config.MODEL})",
     )
+    parser.add_argument(
+        "--device", choices=("cpu", "cuda"), default=config.DEVICE, help="Inference device (default: STT_DEVICE or cuda)"
+    )
+    parser.add_argument(
+        "--compute-type",
+        help="Faster-Whisper compute type (default: int8 for CPU, float16 for CUDA; STT_COMPUTE_TYPE overrides)",
+    )
     parser.add_argument("--formats", default=",".join(config.FORMATS), help="Comma-separated: kanji,kana,romaji")
     parser.add_argument("-o", "--output-dir", default=config.OUTPUT_DIR)
     args = parser.parse_args(argv)
+    compute_type = args.compute_type or config.compute_type_for(args.device)
 
     formats = [f.strip() for f in args.formats.split(",") if f.strip()]
     bad = [f for f in formats if f not in FORMAT_CHOICES]
@@ -76,9 +91,9 @@ def main(argv: list[str] | None = None) -> int:
 
     failures = 0
     for f in files:
-        print(f"Transcribing: {f.name} [model={args.model}]", flush=True)
+        print(f"Transcribing: {f.name} [model={args.model}, device={args.device}, compute_type={compute_type}]", flush=True)
         try:
-            process(f, args.model, formats, Path(args.output_dir))
+            process(f, args.model, formats, Path(args.output_dir), args.device, compute_type)
             print(f"[OK] {f.name} -> {args.output_dir}", flush=True)
         except Exception as e:
             failures += 1

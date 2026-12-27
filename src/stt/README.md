@@ -301,3 +301,29 @@ If you update or reinstall the NVIDIA Python runtime packages, rerun the DLL cop
 - CTranslate2 installation: https://opennmt.net/CTranslate2/installation.html
 - NVIDIA CUDA installation guide: https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/
 - Faster-Whisper: https://github.com/SYSTRAN/faster-whisper
+# Speech-to-text (STT)
+
+STT is Audiocore's speech recognition module. It transcribes audio files and directories using Faster-Whisper.
+
+## Basic usage
+
+Transcribe the sample audio directory with the default `large-v3` model:
+
+```powershell
+uv run stt naration/audio/
+```
+
+Choose a model or pass a single audio file:
+
+```powershell
+uv run stt --model small naration/audio/
+uv run stt --model large-v3-turbo lesson01.mp3
+```
+
+For Japanese transcription, the module supports kanji, kana, and romaji formats. To request kana and romaji:
+
+```powershell
+uv run stt --formats kana,romaji lesson01.mp3
+```
+
+See the [Audiocore CLI guide](../../docs/CLI.md#speech-to-text-stt) for more examples. For NVIDIA GPU setup on Windows, see [GPU setup](../../docs/GPU_SETUP.md).
