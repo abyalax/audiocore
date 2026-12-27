@@ -6,12 +6,15 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "soundfile>=0.14.0",
-    "torch>=2.14.1",
-    "torchaudio>=2.11.0",
+    "torch",
+    "torchaudio",
     "voxcpm>=2.0.3",
     "edge-tts>=7.4.2",
     "faster-whisper>=1.1.0",
     "pykakasi>=2.3.0",
+    "av<14.0.0",
+    "nvidia-cublas-cu12==12.2.1.16 ; sys_platform == 'win32'",
+    "nvidia-cuda-runtime-cu12==12.2.140 ; sys_platform == 'win32'",
 ]
 [project.scripts]
 tts = "tts.main:main"
@@ -39,11 +42,4 @@ select = ["E", "F", "I", "UP", "B", "ANN", "D100", "D101", "D102", "D103", "D104
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["ANN", "D"]
 
-[tool.uv.sources]
-torch = { index = "pytorch-cu130" }
-torchaudio = { index = "pytorch-cu130" }
 
-[[tool.uv.index]]
-name = "pytorch-cu130"
-url = "https://download.pytorch.org/whl/cu130"
-explicit = true
