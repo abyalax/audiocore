@@ -14,38 +14,44 @@ FORMAT_CHOICES = ("kanji", "kana", "romaji")
 
 
 def process(path: Path, model: str, formats: list[str], out_dir: Path) -> None:
+    """Transcribe one file and write one text file per format plus a JSON file."""
     transcript = transcribe(str(path), model)
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = path.stem
 
     rows = []
     for seg in transcript.segments:
-        rows.append({
-            "start": round(seg.start, 2),
-            "end": round(seg.end, 2),
-            "kanji": seg.text,
-            "kana": to_kana(seg.text),
-            "romaji": to_romaji(seg.text),
-            "words": seg.words,
-        })
+        rows.append(
+            {
+                "start": round(seg.start, 2),
+                "end": round(seg.end, 2),
+                "kanji": seg.text,
+                "kana": to_kana(seg.text),
+                "romaji": to_romaji(seg.text),
+                "words": seg.words,
+            }
+        )
 
     for fmt in formats:
         body = "\n".join(row[fmt] for row in rows)
         (out_dir / f"{stem}.{fmt}.txt").write_text(body, encoding="utf-8")
 
     payload = {"file": path.name, "model": model, "language": transcript.language, "segments": rows}
-    (out_dir / f"{stem}.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (out_dir / f"{stem}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def main(argv=None) -> int:
+def main(argv: list[str] | None = None) -> int:
+    """Run the STT CLI and return an exit code."""
     parser = argparse.ArgumentParser(description="Japanese speech-to-text: kanji, kana, romaji (local)")
     parser.add_argument("inputs", nargs="+", help="Audio file(s) or folder(s)")
-    parser.add_argument("-m", "--model", choices=config.MODEL_CHOICES, default=config.MODEL,
-                        help=f"Whisper model (default: {config.MODEL})")
-    parser.add_argument("--formats", default=",".join(config.FORMATS),
-                        help="Comma-separated: kanji,kana,romaji")
+    parser.add_argument(
+        "-m",
+        "--model",
+        choices=config.MODEL_CHOICES,
+        default=config.MODEL,
+        help=f"Whisper model (default: {config.MODEL})",
+    )
+    parser.add_argument("--formats", default=",".join(config.FORMATS), help="Comma-separated: kanji,kana,romaji")
     parser.add_argument("-o", "--output-dir", default=config.OUTPUT_DIR)
     args = parser.parse_args(argv)
 

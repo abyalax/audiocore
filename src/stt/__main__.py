@@ -1,3 +1,5 @@
+"""Entry point for ``python -m stt``."""
+
 import sys
 
 from stt.main import main
