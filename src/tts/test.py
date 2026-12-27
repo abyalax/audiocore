@@ -1,3 +1,5 @@
+"""Manual VoxCPM comparison script: renders a few cfg/timestep combinations."""
+
 import soundfile as sf
 import torch
 from voxcpm import VoxCPM

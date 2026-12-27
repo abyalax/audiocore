@@ -11,15 +11,10 @@ from tts.timeline import render_timeline
 from tts.tts_engine import convert_all_sync, convert_file_sync
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Convert text to speech using edge-tts or voxcpm"
-    )
-    parser.add_argument(
-        "file",
-        nargs="?",
-        help="A .txt file, or a .toml timeline script (default: all .txt files)"
-    )
+def main() -> int:
+    """Parse CLI arguments, run the requested conversion, and return an exit code."""
+    parser = argparse.ArgumentParser(description="Convert text to speech using edge-tts or voxcpm")
+    parser.add_argument("file", nargs="?", help="A .txt file, or a .toml timeline script (default: all .txt files)")
     parser.add_argument("-c", "--config", help="TOML file with a [settings] table")
     parser.add_argument("-v", "--voice", help=f"Voice to use (default: {config.VOICE})")
     parser.add_argument("--rate", help="Speaking rate, e.g. --rate=+15%%")
@@ -27,7 +22,9 @@ def main():
     parser.add_argument("--volume", help="Volume, e.g. --volume=+0%%")
     parser.add_argument("-o", "--output-dir", help="Output directory")
     parser.add_argument("--total", help="Timeline length, e.g. 03:19")
-    parser.add_argument("--engine", choices=["edge_tts", "voxcpm"], help=f"TTS engine to use (default: {config.TTS_ENGINE})")
+    parser.add_argument(
+        "--engine", choices=["edge_tts", "voxcpm"], help=f"TTS engine to use (default: {config.TTS_ENGINE})"
+    )
 
     args = parser.parse_args()
 

@@ -19,7 +19,7 @@ BYTES_PER_SECOND = SAMPLE_RATE * 2  # 16-bit mono
 TRIM = "silenceremove=start_periods=1:start_threshold=-50dB"
 
 
-def to_seconds(value) -> float:
+def to_seconds(value: str | int | float) -> float:
     """Accept 199, "199", "03:19" or "1:02:03.5"."""
     seconds = 0.0
     for part in str(value).split(":"):
@@ -28,14 +28,26 @@ def to_seconds(value) -> float:
 
 
 def ffmpeg(*args: str) -> None:
+    """Run ffmpeg quietly and raise if it fails."""
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
 def read_pcm(mp3: Path) -> bytes:
     """Decode to PCM with leading and trailing silence removed."""
     wav = mp3.with_suffix(".wav")
-    ffmpeg("-i", str(mp3), "-af", f"{TRIM},areverse,{TRIM},areverse",
-           "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", str(wav))
+    ffmpeg(
+        "-i",
+        str(mp3),
+        "-af",
+        f"{TRIM},areverse,{TRIM},areverse",
+        "-ar",
+        str(SAMPLE_RATE),
+        "-ac",
+        "1",
+        "-c:a",
+        "pcm_s16le",
+        str(wav),
+    )
     with wave.open(str(wav), "rb") as f:
         data = f.readframes(f.getnframes())
     wav.unlink()
@@ -55,8 +67,10 @@ async def fit_segment(segment: dict, slot: float, mp3: Path) -> tuple[bytes, int
         rate = base
         while True:
             await synthesize(
-                segment["text"], str(mp3),
-                segment.get("voice", config.VOICE), f"{rate:+d}%",
+                segment["text"],
+                str(mp3),
+                segment.get("voice", config.VOICE),
+                f"{rate:+d}%",
                 segment.get("pitch", config.PITCH),
                 segment.get("volume", config.VOLUME),
             )
@@ -69,6 +83,7 @@ async def fit_segment(segment: dict, slot: float, mp3: Path) -> tuple[bytes, int
 
 
 def srt_time(seconds: float) -> str:
+    """Format seconds as an SRT timestamp (HH:MM:SS,mmm)."""
     ms = round(seconds * 1000)
     hours, ms = divmod(ms, 3_600_000)
     minutes, ms = divmod(ms, 60_000)
@@ -146,4 +161,5 @@ async def _render(script_path: str, segments: list[dict]) -> str:
 
 
 def render_timeline(script_path: str, segments: list[dict]) -> str:
+    """Render a timeline script to a single audio file and return its path."""
     return asyncio.run(_render(script_path, segments))
