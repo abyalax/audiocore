@@ -23,3 +23,21 @@ Render timeline from TOML script
 uv run python -m tts script.toml
 ```
 
+
+## Speech-to-text (Japanese: kanji, kana, romaji)
+
+Default model (large-v3):
+```Shell
+uv run python -m stt naration/audio/
+```
+
+Pick a model:
+```Shell
+uv run python -m stt --model small naration/audio/
+uv run python -m stt --model large-v3-turbo lesson01.mp3
+```
+
+Only kana and romaji:
+```Shell
+uv run python -m stt --formats kana,romaji lesson01.mp3
+```
